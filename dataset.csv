@@ -1,0 +1,467 @@
+tweet,sentiment
+"I love this brand",positive
+"Amazing product quality",positive
+"Very happy with the service",positive
+"Excellent customer support",positive
+"Highly satisfied with the product",positive
+"This product exceeded my expectations",positive
+"Fast delivery and great packaging",positive
+"Absolutely fantastic experience",positive
+"Works perfectly as described",positive
+"Value for money",positive
+"I am impressed with the quality",positive
+"Best purchase I have made",positive
+"Superb performance",positive
+"Customer service was very helpful",positive
+"Highly recommend this brand",positive
+"The product is reliable",positive
+"Great user experience",positive
+"I am very pleased",positive
+"Top notch quality",positive
+"Five star experience",positive
+"high quality product",positive
+"excellent quality",positive
+"great build quality",positive
+"amazing quality",positive
+"premium quality item",positive
+"good quality product",positive
+"quality exceeded expectations",positive
+"top quality service",positive
+"very reliable quality",positive
+"superior quality",positive
+"very good performance",positive
+"great value product",positive
+"happy with the purchase",positive
+"works really well",positive
+"easy to use product",positive
+"customer service was excellent",positive
+"product is outstanding",positive
+"extremely satisfied",positive
+"brilliant experience",positive
+"perfect for my needs",positive
+"very useful product",positive
+"durable and reliable",positive
+"awesome quality",positive
+"highly dependable product",positive
+"impressive build",positive
+"excellent design",positive
+"very smooth experience",positive
+"great performance overall",positive
+"strongly recommend this",positive
+"well built product",positive
+"met and exceeded expectations",positive
+"fantastic build quality",positive
+"very good quality",positive
+"positive experience overall",positive
+"happy customer",positive
+"pleasant experience",positive
+"excellent results",positive
+"great support team",positive
+"works flawlessly",positive
+"highly effective product",positive
+"best in its category",positive
+"great satisfaction",positive
+"delivers great performance",positive
+"really impressed",positive
+"solid product quality",positive
+"reliable service",positive
+"wonderful experience",positive
+"great consistency",positive
+"no issues at all",positive
+"very trustworthy brand",positive
+"top performance product",positive
+"outstanding quality",positive
+"premium experience",positive
+"happy with service",positive
+"very responsive support",positive
+"excellent overall",positive
+"good purchase decision",positive
+"high quality service",positive
+"pleasant user experience",positive
+"worth every penny",positive
+"great attention to detail",positive
+"positive buying experience",positive
+"really good product",positive
+"fantastic service",positive
+"quality is excellent",positive
+"I like it",positive
+"I like this app",positive
+"I like this product",positive
+"I really like it",positive
+"I like the quality",positive
+"I like the experience",positive
+"I like how this works",positive
+"I like using this product",positive
+"I like the service",positive
+"I am liking this app",positive
+"Amazon is very reliable",positive
+"Apple products are amazing",positive
+"Google services are very useful",positive
+"Microsoft software works smoothly",positive
+"Tesla cars are impressive",positive
+"Samsung displays are beautiful",positive
+"Meta platforms are engaging",positive
+"Netflix content is entertaining",positive
+"Adobe tools are powerful",positive
+"Intel processors perform great",positive
+"Nike shoes are comfortable",positive
+"Adidas designs are stylish",positive
+"Toyota cars are durable",positive
+"Honda engines are efficient",positive
+"BMW cars feel luxurious",positive
+"Mercedes quality is outstanding",positive
+"Hyundai vehicles are affordable",positive
+"Sony sound quality is excellent",positive
+"Dell laptops are reliable",positive
+"HP printers work perfectly",positive
+"Lenovo laptops are budget friendly",positive
+"Flipkart offers great discounts",positive
+"Paytm payments are convenient",positive
+"PhonePe transactions are fast",positive
+"Reliance services are expanding well",positive
+"TCS delivers quality projects",positive
+"Infosys has strong management",positive
+"Wipro services are dependable",positive
+"Capgemini teams are skilled",positive
+"Accenture provides great consulting",positive
+"CocaCola tastes refreshing",positive
+"Pepsi flavors are enjoyable",positive
+"Starbucks coffee is delicious",positive
+"McDonalds service is quick",positive
+"KFC chicken is tasty",positive
+"Dominos delivery is fast",positive
+"Zomato app is user friendly",positive
+"Swiggy delivery is efficient",positive
+"Ola rides are comfortable",positive
+"Uber service is convenient",positive
+"Airbnb stays are pleasant",positive
+"Booking.com offers good deals",positive
+"Maruti cars are economical",positive
+"Tata vehicles are strong",positive
+"Mahindra SUVs are powerful",positive
+"Vivo phones have good cameras",positive
+"Oppo phones look stylish",positive
+"OnePlus performance is smooth",positive
+"Realme offers value for money",positive
+"Xiaomi devices are affordable",positive
+"LG appliances are durable",positive
+"Panasonic products are reliable",positive
+"Philips devices are high quality",positive
+"Oracle databases are robust",positive
+"IBM solutions are innovative",positive
+"Salesforce CRM is effective",positive
+"Spotify music streaming is enjoyable",positive
+"Snapchat features are fun",positive
+"Twitter updates are quick",positive
+"LinkedIn networking is helpful",positive
+"Byjus learning app is interactive",positive
+"Coursera courses are informative",positive
+"Udemy lessons are practical",positive
+"PayPal transactions are secure",positive
+"Visa payments are smooth",positive
+"Mastercard services are trusted",positive
+"Canon cameras are professional",positive
+"Nikon lenses are sharp",positive
+"Rolex watches are premium",positive
+"Gucci fashion is elegant",positive
+
+
+
+"Worst experience ever",negative
+"Product quality is very poor",negative
+"Customer support is bad",negative
+"Very disappointed with this brand",negative
+"Waste of money",negative
+"The product stopped working quickly",negative
+"Terrible build quality",negative
+"Not worth the price",negative
+"Extremely frustrating experience",negative
+"Poor customer service",negative
+"The product arrived damaged",negative
+"I regret buying this",negative
+"Completely dissatisfied",negative
+"Bad performance",negative
+"Does not work as expected",negative
+"Low quality material",negative
+"Very unreliable product",negative
+"Had a bad experience",negative
+"Not recommended",negative
+"Money wasted",negative
+"low quality product",negative
+"poor quality item",negative
+"bad quality product",negative
+"cheap quality material",negative
+"very low quality",negative
+"quality is terrible",negative
+"quality is disappointing",negative
+"inferior quality product",negative
+"low build quality",negative
+"unacceptable quality",negative
+"product failed quickly",negative
+"support was unhelpful",negative
+"bad customer experience",negative
+"product broke easily",negative
+"very poor performance",negative
+"extremely bad quality",negative
+"total waste",negative
+"not happy with product",negative
+"disappointed customer",negative
+"terrible experience overall",negative
+"does not meet expectations",negative
+"poor design",negative
+"cheaply made product",negative
+"unreliable performance",negative
+"bad service quality",negative
+"unsatisfied with purchase",negative
+"worst purchase",negative
+"regret this purchase",negative
+"very poor quality",negative
+"service quality is bad",negative
+"product feels cheap",negative
+"low durability",negative
+"defective product",negative
+"not worth buying",negative
+"waste of time",negative
+"poorly built",negative
+"bad overall experience",negative
+"fails frequently",negative
+"unacceptable service",negative
+"quality is bad",negative
+"highly disappointing",negative
+"very frustrating",negative
+"bad value for money",negative
+"cheap construction",negative
+"product malfunctioned",negative
+"negative experience overall",negative
+"unsatisfactory quality",negative
+"poor reliability",negative
+"terrible service",negative
+"not reliable at all",negative
+"quality issues present",negative
+"support did not help",negative
+"very bad experience",negative
+"product not usable",negative
+"disappointed with quality",negative
+"I don't like it",negative
+"I do not like this product",negative
+"I don't like the quality",negative
+"I don't like this brand",negative
+"I am not happy with this product",negative
+"Not satisfied with the purchase",negative
+"I never liked this product",negative
+"I didn't like the experience",negative
+"I don't like how it works",negative
+"I am not impressed",negative
+"I hate it",negative
+"I hate this product",negative
+"I hate this brand",negative
+"I really hate it",negative
+"I absolutely hate this",negative
+"I hate the quality",negative
+"I hate the experience",negative
+"I hate how this works",negative
+"I hate the service",negative
+"I hate using this product",negative
+"Amazon delivery was late",negative
+"Apple prices are too expensive",negative
+"Google ads are annoying",negative
+"Microsoft update caused errors",negative
+"Tesla service is poor",negative
+"Samsung battery drains fast",negative
+"Meta privacy policies are confusing",negative
+"Netflix removed good shows",negative
+"Adobe subscription is costly",negative
+"Intel chips overheat sometimes",negative
+"Nike shoes wear out quickly",negative
+"Adidas sizing is inconsistent",negative
+"Toyota maintenance is expensive",negative
+"Honda design looks outdated",negative
+"BMW repairs cost too much",negative
+"Mercedes parts are overpriced",negative
+"Hyundai resale value is low",negative
+"Sony products are overpriced",negative
+"Dell customer service is slow",negative
+"HP laptop has heating issues",negative
+"Lenovo battery backup is weak",negative
+"Flipkart refund process is slow",negative
+"Paytm app crashes often",negative
+"PhonePe server is down frequently",negative
+"Reliance network is unstable",negative
+"TCS workload is high",negative
+"Infosys growth is slowing",negative
+"Wipro projects lack innovation",negative
+"Capgemini salary is low",negative
+"Accenture policies are strict",negative
+"CocaCola is too sugary",negative
+"Pepsi taste feels artificial",negative
+"Starbucks prices are high",negative
+"McDonalds food feels unhealthy",negative
+"KFC service is slow",negative
+"Dominos pizza was cold",negative
+"Zomato delivery was delayed",negative
+"Swiggy customer support is poor",negative
+"Ola drivers cancel rides often",negative
+"Uber surge pricing is unfair",negative
+"Airbnb cancellation policy is strict",negative
+"Booking.com charges hidden fees",negative
+"Maruti build quality feels weak",negative
+"Tata service center response is slow",negative
+"Mahindra mileage is low",negative
+"Vivo phones lag frequently",negative
+"Oppo battery backup is weak",negative
+"OnePlus updates are delayed",negative
+"Realme software has bugs",negative
+"Xiaomi ads are intrusive",negative
+"LG support is unresponsive",negative
+"Panasonic availability is limited",negative
+"Philips products are costly",negative
+"Oracle licensing is confusing",negative
+"IBM services are expensive",negative
+"Salesforce pricing is high",negative
+"Spotify free version has too many ads",negative
+"Snapchat updates are confusing",negative
+"Twitter moderation is inconsistent",negative
+"LinkedIn notifications are excessive",negative
+"Byjus subscription is expensive",negative
+"Coursera certificates cost extra",negative
+"Udemy course quality varies",negative
+"PayPal fees are high",negative
+"Visa transaction failed",negative
+"Mastercard charges are unclear",negative
+"Canon repair costs are high",negative
+"Nikon autofocus is slow sometimes",negative
+"Rolex watches are overpriced",negative
+"Gucci products are too expensive",negative
+
+
+
+"It is okay",neutral
+"Average performance",neutral
+"Nothing special",neutral
+"The product is fine",neutral
+"Service was acceptable",neutral
+"It works as expected",neutral
+"Neither good nor bad",neutral
+"Just an average product",neutral
+"Quality is acceptable",neutral
+"Okay for the price",neutral
+"No major issues",neutral
+"Delivery was on time",neutral
+"The experience was normal",neutral
+"Met my basic expectations",neutral
+"Product is decent",neutral
+"Not bad but not great",neutral
+"Standard quality",neutral
+"Fair enough experience",neutral
+"It does the job",neutral
+"Usable product",neutral
+"product is okay",neutral
+"quality is average",neutral
+"acceptable quality",neutral
+"normal quality product",neutral
+"quality is fine",neutral
+"neither good nor bad quality",neutral
+"quality meets expectations",neutral
+"fair quality product",neutral
+"decent quality",neutral
+"average experience overall",neutral
+"nothing impressive",neutral
+"service was normal",neutral
+"worked fine",neutral
+"basic functionality",neutral
+"no complaints",neutral
+"nothing to highlight",neutral
+"average build quality",neutral
+"okay experience",neutral
+"product meets requirements",neutral
+"reasonable quality",neutral
+"fair performance",neutral
+"standard experience",neutral
+"acceptable service",neutral
+"neutral experience",neutral
+"fine for regular use",neutral
+"does what it should",neutral
+"nothing exceptional",neutral
+"moderate quality",neutral
+"service was fine",neutral
+"no strong opinion",neutral
+"just fine",neutral
+"average satisfaction",neutral
+"works as intended",neutral
+"not impressive but usable",neutral
+"service was decent",neutral
+"product feels average",neutral
+"okay overall",neutral
+"normal usage experience",neutral
+"neither impressed nor disappointed",neutral
+"fairly standard",neutral
+"basic quality",neutral
+"moderate performance",neutral
+"meets expectations",neutral
+"regular experience",neutral
+"ordinary product",neutral
+"nothing outstanding",neutral
+"acceptable performance",neutral
+"product is usable",neutral
+"fair enough",neutral
+"no major positives or negatives",neutral
+"Amazon launched a new feature",neutral
+"Apple announced a new event",neutral
+"Google released a new update",neutral
+"Microsoft held a press conference",neutral
+"Tesla stock price changed today",neutral
+"Samsung introduced a new model",neutral
+"Meta shared quarterly results",neutral
+"Netflix added new movies",neutral
+"Adobe updated its software",neutral
+"Intel revealed new processors",neutral
+"Nike launched a campaign",neutral
+"Adidas opened a new store",neutral
+"Toyota released sales numbers",neutral
+"Honda announced a partnership",neutral
+"BMW unveiled a concept car",neutral
+"Mercedes revealed a new design",neutral
+"Hyundai expanded operations",neutral
+"Sony hosted a product event",neutral
+"Dell launched a laptop series",neutral
+"HP announced a discount sale",neutral
+"Lenovo updated product lineup",neutral
+"Flipkart started a sale",neutral
+"Paytm introduced cashback offer",neutral
+"PhonePe added a new feature",neutral
+"Reliance reported quarterly earnings",neutral
+"TCS signed a new contract",neutral
+"Infosys opened a new office",neutral
+"Wipro announced leadership changes",neutral
+"Capgemini published a report",neutral
+"Accenture expanded globally",neutral
+"CocaCola launched a new flavor",neutral
+"Pepsi started a marketing campaign",neutral
+"Starbucks opened a branch",neutral
+"McDonalds introduced a new burger",neutral
+"KFC expanded menu options",neutral
+"Dominos launched an offer",neutral
+"Zomato added grocery service",neutral
+"Swiggy partnered with restaurants",neutral
+"Ola launched electric vehicles",neutral
+"Uber updated its policy",neutral
+"Airbnb revised guidelines",neutral
+"Booking.com added new destinations",neutral
+"Maruti announced production targets",neutral
+"Tata revealed new strategy",neutral
+"Mahindra launched a variant",neutral
+"Vivo announced a phone release",neutral
+"Oppo revealed a teaser",neutral
+"OnePlus scheduled a launch event",neutral
+"Realme shared product specs",neutral
+"Xiaomi announced MIUI update",neutral
+"LG launched a campaign",neutral
+"Panasonic introduced new appliances",neutral
+"Philips updated its catalog",neutral
+"Oracle held a summit",neutral
+"IBM published research findings",neutral
+"Salesforce hosted a conference",neutral
+"Spotify updated app design",neutral
+"Snapchat introduced new filters",neutral
+"Twitter changed its logo",neutral
+"LinkedIn updated user interface",neutral
