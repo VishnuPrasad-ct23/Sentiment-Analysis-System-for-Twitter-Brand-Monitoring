@@ -2,301 +2,95 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>Twitter Sentiment AI</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sentiment AI | Analytics Dashboard</title>
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            --glass-bg: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --accent-gradient: linear-gradient(90deg, #6366f1 0%, #a855f7 100%);
-            --pos-color: #22c55e;
-            --neu-color: #facc15;
-            --neg-color: #ef4444;
-            --text-main: #f8fafc;
-            --text-dim: #94a3b8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .dashboard {
-            width: 100%;
-            max-width: 1200px;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 25px;
-            backdrop-filter: blur(10px);
-        }
-
-        /* LEFT PANEL STYLING */
-        .left-panel {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
-
-        h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p {
-            color: var(--text-dim);
-            margin-bottom: 30px;
-            font-weight: 300;
-        }
-
-        select, textarea {
-            width: 100%;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 15px;
-            color: white;
-            font-family: inherit;
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-        }
-
-        textarea {
-            height: 120px;
-            resize: none;
-        }
-
-        select:focus, textarea:focus {
-            outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-        }
-
-        button {
-            width: 100%;
-            padding: 16px;
-            border-radius: 12px;
-            border: none;
-            background: var(--accent-gradient);
-            color: white;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
-        }
-
-        /* RESULTS & STATS */
-        .result-box {
-            margin-top: 25px;
-            padding: 20px;
-            border-radius: 16px;
-            background: rgba(99, 102, 241, 0.1);
-            border-left: 4px solid #6366f1;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 30px;
-            background: rgba(255, 255, 255, 0.02);
-            padding: 20px;
-            border-radius: 16px;
-        }
-
-        .stats span {
-            font-weight: 600;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* HISTORY TABLE */
-        .history-box {
-            margin-top: 35px;
-            max-height: 300px;
-            overflow-y: auto;
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
-        }
-
-        .history-box::-webkit-scrollbar {
-            width: 6px;
-        }
-        .history-box::-webkit-scrollbar-thumb {
-            background: var(--glass-border);
-            border-radius: 10px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-        }
-
-        th {
-            position: sticky;
-            top: 0;
-            background: #1e1b4b;
-            padding: 12px;
-            text-align: left;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        td {
-            padding: 12px;
-            border-bottom: 1px solid var(--glass-border);
-            color: var(--text-main);
-        }
-
-        tr:hover td {
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        /* RIGHT PANEL STYLING */
-        .right-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .chart-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 25px;
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s ease;
-        }
-
-        .chart-card:hover {
-            transform: scale(1.02);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 900px) {
-            .dashboard {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
+<div class="container">
 
-<div class="dashboard">
+    <div class="sidebar">
+        <div class="logo">𝕏</div>
+        <div class="nav-item {% if active_tab=='home' %}active{% endif %}" onclick="showSection('home', this)">Home</div>
+        <div class="nav-item {% if active_tab=='analyze' %}active{% endif %}" onclick="showSection('analyze', this)">Analyze</div>
+        <div class="nav-item {% if active_tab=='history' %}active{% endif %}" onclick="showSection('history', this)">History</div>
+    </div>
 
-    <div class="left-panel">
-        <h2>Sentiment AI</h2>
-        <p>Advanced Public Opinion Analysis</p>
+    <div class="feed">
 
-        <form method="POST">
-            <select name="company">
-                <option value="">Select Company (Optional)</option>
-                <option>Amazon</option>
-                <option>Nike</option>
-                <option>Google</option>
-                <option>Apple</option>
-                <option>Tesla</option>
-                <option>Microsoft</option>
-            </select>
-
-            <textarea name="tweet" placeholder="Paste tweet content here..."></textarea>
-            <button type="submit">Run Analysis</button>
-        </form>
-
-        {% if message %}
-        <div class="result-box">
-            <span style="color: var(--text-dim); font-size: 0.9rem;">Status:</span><br>
-            {{ message }}
-        </div>
-        {% endif %}
-
-        {% if result %}
-        <div class="result-box" style="border-left-color: {% if result == 'Positive' %}var(--pos-color){% elif result == 'Negative' %}var(--neg-color){% else %}var(--neu-color){% endif %};">
-            <strong style="display: block; margin-bottom: 5px;">Analysis Result:</strong> 
-            <span style="padding: 4px 12px; border-radius: 20px; background: rgba(255,255,255,0.1); font-weight: 700; color: {% if result == 'Positive' %}var(--pos-color){% elif result == 'Negative' %}var(--neg-color){% else %}var(--neu-color){% endif %};">
-                {{ result }}
-            </span>
-        </div>
-        {% endif %}
-
-        <div class="stats">
-            <span style="color: var(--pos-color);">😊 {{ percentages.Positive }}%</span>
-            <span style="color: var(--neu-color);">😐 {{ percentages.Neutral }}%</span>
-            <span style="color: var(--neg-color);">😠 {{ percentages.Negative }}%</span>
+        <div id="home-section" class="{% if active_tab!='home' %}hidden{% endif %}">
+            <h3 class="section-header">Market Pulse</h3>
+            {% for tweet in home_feed %}
+            <div class="tweet-card">
+                <div class="avatar"></div>
+                <div class="tweet-content">
+                    <div class="tweet-header">
+                        <span class="username">{{ tweet.username }}</span>
+                        <span class="timestamp">· {{ tweet.timestamp.strftime('%d %b') }}</span>
+                    </div>
+                    <div class="tweet-text">{{ tweet.text }}</div>
+                    <div class="sentiment-badge badge-{{ tweet.sentiment | lower }}">
+                        {{ tweet.sentiment }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
         </div>
 
-        <div class="history-box">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Tweet Content</th>
-                        <th>Class</th>
-                        <th>Pos</th>
-                        <th>Neu</th>
-                        <th>Neg</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for row in history %}
-                    <tr>
-                        <td style="max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ row.tweet }}</td>
-                        <td><small>{{ row.sentiment }}</small></td>
-                        <td style="color: var(--pos-color)">{{ row.positive }}%</td>
-                        <td style="color: var(--neu-color)">{{ row.neutral }}%</td>
-                        <td style="color: var(--neg-color)">{{ row.negative }}%</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <div id="analyze-section" class="{% if active_tab!='analyze' %}hidden{% endif %}">
+            <h3 class="section-header">Custom Analysis</h3>
+            <div class="compose-box">
+                <form method="POST">
+                    <textarea name="tweet" rows="3" placeholder="What's happening?"></textarea>
+                    <div class="compose-footer">
+                        <button type="submit">Analyze</button>
+                    </div>
+                </form>
+            </div>
+            {% if result %}
+            <div class="tweet-card">
+                <div class="avatar"></div>
+                <div class="tweet-content">
+                    <div class="sentiment-badge badge-{{ result | lower }}">{{ result }}</div>
+                    <div class="stats-row">
+                        <span style="color:#00ba7c">POS {{ percentages.Positive }}%</span> | 
+                        <span style="color:#f59e0b">NEU {{ percentages.Neutral }}%</span> | 
+                        <span style="color:#f4212e">NEG {{ percentages.Negative }}%</span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div id="history-section" class="{% if active_tab!='history' %}hidden{% endif %}">
+            <h3 class="section-header">Recent History</h3>
+            {% for row in history %}
+            <div class="tweet-card">
+                <div class="avatar"></div>
+                <div class="tweet-content">
+                    <div class="tweet-header">
+                        <span class="username">@history_log</span>
+                    </div>
+                    <div class="tweet-text">{{ row.tweet }}</div>
+                    <div class="sentiment-badge badge-{{ row.sentiment | lower }}">{{ row.sentiment }}</div>
+                    <div class="stats-row">
+                        POS {{ row.positive }}% | NEU {{ row.neutral }}% | NEG {{ row.negative }}%
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
         </div>
     </div>
 
-    <div class="right-panel">
+    <div class="rightbar">
         <div class="chart-card">
+            <h4>Sentiment Ratio</h4>
             <canvas id="barChart"></canvas>
         </div>
         <div class="chart-card">
+            <h4>Distribution</h4>
             <canvas id="pieChart"></canvas>
         </div>
     </div>
@@ -304,69 +98,40 @@
 </div>
 
 <script>
-    // Configuration for deep styling
-    Chart.defaults.color = '#94a3b8';
-    Chart.defaults.font.family = 'Poppins';
+    function showSection(section, el){
+        document.querySelectorAll(".feed > div").forEach(d=>d.classList.add("hidden"));
+        document.getElementById(section+"-section").classList.remove("hidden");
+        document.querySelectorAll(".nav-item").forEach(i=>i.classList.remove("active"));
+        el.classList.add("active");
+    }
+
+    // Colorful Chart Configuration
+    Chart.defaults.color = '#536471';
+    Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI"';
 
     const dataValues = [
-        {{ percentages.Positive }},
-        {{ percentages.Neutral }},
-        {{ percentages.Negative }}
+        {% if percentages %}{{ percentages.Positive }}, {{ percentages.Neutral }}, {{ percentages.Negative }}
+        {% else %}{{ home_percentages.Positive }}, {{ home_percentages.Neutral }}, {{ home_percentages.Negative }}{% endif %}
     ];
 
-    const chartColors = ["#22c55e", "#facc15", "#ef4444"];
+    // Vibrant X-Style Palette
+    const chartColors = [
+        "#00ba7c", // Positive Green
+        "#f59e0b", // Neutral Amber
+        "#f4212e"  // Negative Red
+    ];
 
-    new Chart(document.getElementById("barChart"), {
-        type: "bar",
-        data: {
-            labels: ["Positive", "Neutral", "Negative"],
-            datasets: [{
-                label: 'Sentiment Distribution',
-                data: dataValues,
-                backgroundColor: chartColors,
-                borderRadius: 8,
-                barThickness: 35
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: { 
-                legend: { display: false },
-                title: { display: true, text: 'Confidence Metrics (%)', color: '#f8fafc', font: { size: 16 } }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-                    grid: { color: 'rgba(255,255,255,0.05)' }
-                },
-                x: {
-                    grid: { display: false }
-                }
-            }
-        }
+    new Chart(document.getElementById('barChart'),{
+        type:"bar",
+        data:{labels:["Pos","Neu","Neg"], datasets:[{data:dataValues,backgroundColor:chartColors,borderRadius:6}]},
+        options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100,grid:{color:'#eff3f4'}},x:{grid:{display:false}}}}
     });
 
-    new Chart(document.getElementById("pieChart"), {
-        type: "pie",
-        data: {
-            labels: ["Positive", "Neutral", "Negative"],
-            datasets: [{
-                data: dataValues,
-                backgroundColor: chartColors,
-                borderWidth: 0,
-                hoverOffset: 15
-            }]
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: { position: 'bottom' },
-                title: { display: true, text: 'Share of Sentiment', color: '#f8fafc', font: { size: 16 } }
-            }
-        }
+    new Chart(document.getElementById('pieChart'),{
+        type:"doughnut",
+        data:{labels:["Positive","Neutral","Negative"], datasets:[{data:dataValues,backgroundColor:chartColors,borderWidth:4,borderColor:'#f7f9f9'}]},
+        options:{cutout:"70%",plugins:{legend:{position:'bottom',labels:{boxWidth:10, padding:20, usePointStyle: true}}}}
     });
 </script>
-
 </body>
 </html>
